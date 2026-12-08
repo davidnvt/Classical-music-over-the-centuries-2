@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Classical Music over the Centuries | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; font-size: 17px; margin-right: 6px; }
+
+    /* Ô thả heading trong bài đọc */
+    .drop-zone {
+        min-height: 36px; margin: 4px 0 10px; padding: 5px 12px;
+        border: 2px dashed #c8c8c8; border-radius: 4px; background: #fff;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        font-weight: 700; font-size: 15px; cursor: pointer;
+        user-select: none; -webkit-user-select: none;
+        transition: background .12s, border-color .12s;
+    }
+    .drop-zone .dz-num { color: #000; }
+    .drop-zone.filled { border-style: solid; border-color: #767676; justify-content: flex-start; text-align: left; }
+    .drop-zone .dz-text { cursor: grab; line-height: 1.4; }
+    .drop-zone.awaiting { border-color: #0b57d0; background: #f3f7fe; }
+    .drop-zone.drag-over { border-color: #0b57d0; background: #e8eef9; }
+    .drop-zone.locked { cursor: default; }
+    .drop-zone.locked .dz-text { cursor: default; }
+    .drop-zone.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .drop-zone.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* Danh sách heading */
+    .hd-box { margin-top: 6px; }
+    .hd-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .hd-hint { font-size: 12px; color: #555; margin-bottom: 12px; line-height: 1.5; }
+    .hd-list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 40px; padding: 4px; border: 2px dashed transparent; }
+    .hd-list.drag-over { border-color: #0b57d0; background: #f3f7fe; }
+    .hd-chip {
+        border: 1px solid #c8c8c8; border-radius: 4px; background: #fff;
+        padding: 6px 10px; font-size: 14px; font-weight: 700; line-height: 1.4;
+        cursor: grab; user-select: none; -webkit-user-select: none;
+        box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    }
+    .hd-chip:hover { border-color: #767676; }
+    .hd-chip:active { cursor: grabbing; }
+    .hd-chip.selected { border-color: #0b57d0; outline: 2px solid #0b57d0; background: #e8eef9; }
+    .hd-chip.used { display: none; }
+
+    /* Câu hỏi ngắn 21–25 */
+    .sa-item { margin-bottom: 14px; font-size: 15px; line-height: 1.6; }
+    .sa-q { margin-bottom: 6px; }
+    .sa-q b { margin-right: 8px; }
+    .sa-item .gap { width: 160px; margin: 0 0 0 22px; }
+
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .sent-item { font-size: 15px; line-height: 2.1; margin-bottom: 10px; }
+    .sent-item b { margin-right: 8px; }
+    .reading-panel p.subtitle { text-align: center; font-style: italic; margin-bottom: 20px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 2</strong><br>Read the text and answer questions 14–26.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Classical music over the centuries</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p class="subtitle">How technology reshaped how we experience music – from live concerts to digital soundtracks.</p>
+        <div class="drop-zone" id="q-14" data-q="14" aria-label="Question 14, paragraph A"><span class="dz-num">14</span></div>
+        <p><span class="para-letter">A</span>The production of any great art form, and classical music is no <span class="v b2" data-word="exception">exception</span>, does not usually <span class="v b2" data-word="occur">occur</span> in a society <span class="v b2" data-word="dominate">dominate</span>d by the basic <span class="v b1" data-word="material demands">material demands</span> of food and <span class="v b1" data-word="shelter">shelter</span>. Art and music have <span class="v b2" data-word="flourished">flourished</span> in those periods of history, and those parts of society, in which the luxury of free time and <span class="v b1" data-word="material wealth">material wealth</span> has allowed such a culture to take <span class="v c1" data-word="precedence">precedence</span> over more <span class="v b1" data-word="material matters">material matters</span>. In the <span class="v b2" data-word="medieval">medieval</span> European world, it was thus primarily in the closed communities of the church and <span class="v b2" data-word="monastery">monastery</span>, and <span class="v b2" data-word="royal courts">royal courts</span> that music, literature and learning were able to flourish.</p>
+        <div class="drop-zone" id="q-15" data-q="15" aria-label="Question 15, paragraph B"><span class="dz-num">15</span></div>
+        <p><span class="para-letter">B</span>It was not until the 18th century that this situation changed to any great <span class="v b2" data-word="extent">extent</span>, and the rise of an economically independent middle class meant that concert going became a public activity for anyone who cared to buy a ticket. It is <span class="v b1" data-word="worth">worth</span> remembering that the idea of classical music widely accepted today did not exist until about 300 years ago. Performing music in <span class="v b1" data-word="concert halls">concert halls</span> to a paying audience, as something <span class="v c1" data-word="inherently">inherently</span> <span class="v b2" data-word="pleasurable">pleasurable</span> and significant, was pretty much unheard of until the 18th century, and not widely <span class="v b2" data-word="established">established</span> until the 19th. The concert <span class="v b2" data-word="venue">venue</span>, the audience, and the idea of '<span class="v b2" data-word="Masterpiece">Masterpiece</span>s' of classical music, were all effectively invented during the course of the 18th century – in London, Paris, Vienna, Berlin and other European cities where the arts in general were <span class="v b2" data-word="blossoming">blossoming</span>.</p>
+        <div class="drop-zone" id="q-16" data-q="16" aria-label="Question 16, paragraph C"><span class="dz-num">16</span></div>
+        <p><span class="para-letter">C</span>Today, music that was <span class="v b2" data-word="original">original</span>ly written for a concert <span class="v b2" data-word="venue">venue</span> may appear, out of its <span class="v b2" data-word="context">context</span>, in an <span class="v b2" data-word="advert">advert</span> or film. <span class="v c1" data-word="Conversely">Conversely</span>, music written specifically for films is sometimes performed live. But nothing has changed music over the last century more radically than the invention and <span class="v c1" data-word="dissemination">dissemination</span> of recording technologies. However, although Thomas Edison originally developed the phonograph in 1877, and <span class="v b2" data-word="wax cylinders">wax cylinders</span> were used as early as the 1880s for recording music, <span class="v b2" data-word="commercial recordings">commercial recordings</span> of music were not generally available to the majority until the 1920s. From the mid-1980s onwards, the vinyl disc gradually <span class="v b2" data-word="gave way to">gave way to</span> the new technology of the CD, but just a decade later, the digital MP3 file was already <span class="v b2" data-word="displacing">displacing</span> the CD as the favoured way to produce recorded music. Yet now, people have more music <span class="v b2" data-word="stored">stored</span> on their phones or computers—which they can <span class="v b2" data-word="call up">call up</span> with the touch of a finger—than would have been contained on all the metres of library shelves of a proud 'record collector' of the 20th century.</p>
+        <div class="drop-zone" id="q-17" data-q="17" aria-label="Question 17, paragraph D"><span class="dz-num">17</span></div>
+        <p><span class="para-letter">D</span>Before recording, music was a social event—it involved one or more people coming together to make music. The music lasted for as long as the musicians sang or played and then it was over. Therefore, the only music that was heard tended to be <span class="v c1" data-word="composition">composition</span>s by recent or living musicians, probably working in the <span class="v b2" data-word="locality">locality</span>; it was <span class="v b2" data-word="rare">rare</span> to hear music from a past generation, <span class="v b2" data-word="distant">distant</span> place or culture. Even when music became <span class="v c1" data-word="professionalized">professionalized</span>, people who wanted to listen to music went to a <span class="v b2" data-word="specific">specific</span> venue, at a <span class="v b2" data-word="specific">specific</span> time, to hear musicians create <span class="v c1" data-word="a one-off event">a one-off event</span>.</p>
+        <div class="drop-zone" id="q-18" data-q="18" aria-label="Question 18, paragraph E"><span class="dz-num">18</span></div>
+        <p><span class="para-letter">E</span>These days, however, technology makes almost all the world's music <span class="v b2" data-word="instantly">instantly</span> and <span class="v b2" data-word="constantly">constantly</span> available to anyone with access to simple and cheap <span class="v b2" data-word="gadgets">gadgets</span> designed for playing it. Music thus <span class="v b2" data-word="floats">floats</span> free of any specific occasion or venue. It is no longer <span class="v b2" data-word="restricted">restricted</span> to a particular audience or group of musicians. For the first time, music (any music) can be an entirely personal <span class="v b2" data-word="affair">affair</span>. This is one of the reasons that the 'classical' label becomes harder to <span class="v b2" data-word="pin down">pin down</span>. One of its <span class="v b2" data-word="distinctive">distinctive</span> aspects—a performance defined by concert halls and opera houses—is <span class="v c1" data-word="dissolved">dissolved</span> by digital recording formats. As a consequence all music, classical music included, can become any person's <span class="v b2" data-word="soundtrack">soundtrack</span> for activities such as <span class="v b2" data-word="commuting">commuting</span>, exercising or shopping.</p>
+        <div class="drop-zone" id="q-19" data-q="19" aria-label="Question 19, paragraph F"><span class="dz-num">19</span></div>
+        <p><span class="para-letter">F</span>The <span class="v c1" data-word="ubiquity">ubiquity</span> of music as recorded sound means that it's very easy to <span class="v b2" data-word="overlook">overlook</span> perhaps the most <span class="v c1" data-word="definitive aspect">definitive aspect</span> of the classical music tradition—the fact that it is written or <span class="v c1" data-word="notated music">notated music</span>. Though classical music may <span class="v b2" data-word="lack">lack</span> a <span class="v b2" data-word="precise">precise</span> <span class="v b2" data-word="definition">definition</span> today and mean quite different things to different people, at its heart is the idea of a music that has remained <span class="v c1" data-word="viable">viable</span> over the years because it was written down in some form. The <span class="v b2" data-word="origin">origin</span> of what music historians think of as classical music dates from the ninth century, when a system of <span class="v b2" data-word="musical notation">musical notation</span> was first developed. Before this time, singers in religious services in <span class="v b2" data-word="cathedrals">cathedrals</span> or monasteries had to learn <span class="v b2" data-word="by heart">by heart</span> a huge repertory of <span class="v b2" data-word="chants">chants</span>. The first <span class="v b2" data-word="attempts">attempts</span> to notate music were <span class="v b2" data-word="intended">intended</span> to help them remember these. Over the next thousand years, <span class="v b2" data-word="notation">notation</span> became more complex, <span class="v c1" data-word="incorporating">incorporating</span> such aspects as <span class="v b2" data-word="rhythm">rhythm</span> and <span class="v b2" data-word="pitch">pitch</span>, allowing <span class="v b2" data-word="composers">composers</span> to rework and <span class="v c1" data-word="refine">refine</span> their musical ideas. Put very simply, the history of classical music, in all its varied forms, is the history of a tradition that grew <span class="v b2" data-word="out of">out of</span> the possibilities of musical notation.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 2</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q14: "iii", q15: "ii", q16: "v", q17: "vi", q18: "i", q19: "vii",
+        mc20: ["C", "E"], mc22: ["B", "D"],
+        q24: ["audience"], q25: ["halls"], q26: ["soundtrack"]
+    };
+
+    const headings = [
+        { code: "i", text: "Music comes to be enjoyed in a large variety of situations" },
+        { code: "ii", text: "More people gain access to live music" },
+        { code: "iii", text: "A focus on survival limits the practice of classical music" },
+        { code: "iv", text: "A clash of musical styles takes place" },
+        { code: "v", text: "A range of scientific advances brings music to a wider audience" },
+        { code: "vi", text: "Listening to music being limited to live performances" },
+        { code: "vii", text: "How classical music has managed to survive for centuries" }
+    ];
+    const headingText = c => (headings.find(h => h.code === c) || {}).text || '';
+
+    const mcGroups = {
+        mc20: {
+            first: 20,
+            question: "Which <b>TWO</b> statements does the writer make about recording technologies?",
+            options: {
+                A: "The vinyl disc was relatively easy to damage.",
+                B: "The sound quality from wax cylinders was inferior to that of the phonograph.",
+                C: "Electronic storage allows people to keep a vast amount of music.",
+                D: "Recorded music sold well immediately after Edison invented the phonograph.",
+                E: "The CD was popular for a relatively brief period."
+            }
+        },
+        mc22: {
+            first: 22,
+            question: "Which <b>TWO</b> statements does the writer make about musical notation?",
+            options: {
+                A: "The way it is interpreted has changed over time.",
+                B: "It was originally designed as a memory aid.",
+                C: "It is often ignored by classical musicians today.",
+                D: "Classical music could not have survived without it.",
+                E: "Its importance diminished with the arrival of recording."
+            }
+        }
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        14: {
+            kw: "A <b>focus on survival limits</b> the practice of classical music",
+            loc: "Đoạn A, câu 1 và câu 2",
+            quote: "The production of any great art form, and classical music is no exception, <b>does not usually occur in a society dominated by the basic material demands of food and shelter</b>. Art and music have flourished in those periods ... in which the luxury of free time and material wealth has allowed such a culture to take precedence over more material matters.",
+            vi: "\"a focus on survival\" (chỉ lo sinh tồn) ứng với \"a society dominated by the basic material demands of food and shelter\" (xã hội bị chi phối bởi nhu cầu cơ bản về ăn và ở). \"limits the practice\" ứng với \"does not usually occur\". Nghệ thuật chỉ phát triển khi con người có thời gian rảnh và của cải. Đáp án: <b>iii</b>.",
+            tip: "\"survival\" không xuất hiện trong bài; nó là cách diễn đạt khái quát của \"food and shelter\". Matching Headings thường được viết lại ở mức khái quát như vậy."
+        },
+        15: {
+            kw: "<b>More people gain access</b> to <b>live music</b>",
+            loc: "Đoạn B, câu 1",
+            quote: "...the rise of an economically independent middle class meant that <b>concert going became a public activity for anyone who cared to buy a ticket</b>.",
+            vi: "\"More people gain access\" ứng với \"a public activity for anyone who cared to buy a ticket\": trước đây âm nhạc chỉ có trong nhà thờ, tu viện, triều đình (đoạn A), đến thế kỷ 18 thì ai mua vé cũng được nghe. \"live music\" = \"concert going\", biểu diễn trong phòng hòa nhạc. Đáp án: <b>ii</b>.",
+            tip: "Heading v cũng có \"wider audience\", nhưng nguyên nhân ở v là \"scientific advances\" (tiến bộ khoa học), tức đoạn C. Đoạn B nói về nguyên nhân xã hội: tầng lớp trung lưu."
+        },
+        16: {
+            kw: "A range of <b>scientific advances</b> brings music to a <b>wider audience</b>",
+            loc: "Đoạn C, câu 3 đến câu 5",
+            quote: "But nothing has changed music over the last century more radically than <b>the invention and dissemination of recording technologies</b>. ... <b>the phonograph</b> in 1877, and <b>wax cylinders</b> ... <b>commercial recordings</b> of music were not generally available to the majority until the 1920s. ... <b>the vinyl disc</b> gradually gave way to ... <b>the CD</b> ... <b>the digital MP3 file</b>...",
+            vi: "\"A range of scientific advances\" (một loạt tiến bộ khoa học) ứng với chuỗi công nghệ ghi âm: máy hát, ống sáp, đĩa than, CD, MP3. \"brings music to a wider audience\" ứng với \"dissemination\" (sự phổ biến rộng rãi) và \"available to the majority\" (đến được với số đông). Đáp án: <b>v</b>.",
+            tip: "Hai câu đầu đoạn C (nhạc xuất hiện trong quảng cáo, phim) chỉ là ý mở. Câu \"But nothing has changed music...\" mới là câu chủ đề."
+        },
+        17: {
+            kw: "Listening to music <b>being limited to live performances</b>",
+            loc: "Đoạn D, câu 1, câu 2 và câu cuối",
+            quote: "<b>Before recording, music was a social event</b>—it involved one or more people coming together to make music. <b>The music lasted for as long as the musicians sang or played and then it was over.</b> ... people who wanted to listen to music <b>went to a specific venue, at a specific time</b>, to hear musicians create a one-off event.",
+            vi: "Trước khi có ghi âm, muốn nghe nhạc thì phải có mặt khi nhạc công đang biểu diễn; biểu diễn xong là hết. Như vậy việc nghe nhạc \"bị giới hạn ở các buổi biểu diễn trực tiếp\" (limited to live performances). Đáp án: <b>vi</b>.",
+            tip: "Cụm \"Before recording\" ở đầu đoạn cho biết đoạn D quay lại thời <b>chưa có</b> công nghệ ghi âm. Đây là dấu hiệu tách nó khỏi đoạn C và đoạn E."
+        },
+        18: {
+            kw: "Music comes to be enjoyed in a <b>large variety of situations</b>",
+            loc: "Đoạn E, câu 2 và câu cuối",
+            quote: "Music thus <b>floats free of any specific occasion or venue</b>. ... As a consequence all music, classical music included, can become any person's soundtrack for <b>activities such as commuting, exercising or shopping</b>.",
+            vi: "\"a large variety of situations\" (nhiều hoàn cảnh khác nhau) ứng với việc âm nhạc không còn gắn với dịp hay địa điểm cụ thể nào, và trở thành nhạc nền khi đi làm, tập thể dục, mua sắm. Đáp án: <b>i</b>.",
+            tip: "Đoạn D và đoạn E đối lập nhau: D là \"specific venue, specific time\", còn E là \"free of any specific occasion or venue\". Chú ý từ nối \"however\" ở câu đầu đoạn E."
+        },
+        19: {
+            kw: "How classical music has <b>managed to survive for centuries</b>",
+            loc: "Đoạn F, câu 2 và câu cuối",
+            quote: "...at its heart is the idea of a music that <b>has remained viable over the years because it was written down</b> in some form. ... the history of classical music ... is the history of a tradition that <b>grew out of the possibilities of musical notation</b>.",
+            vi: "\"survive for centuries\" ứng với \"remained viable over the years\" (vẫn tồn tại qua nhiều năm). \"How\" (bằng cách nào) ứng với \"because it was written down\": nhờ được ghi lại bằng ký âm. Đáp án: <b>vii</b>.",
+            tip: "Heading iv (A clash of musical styles) không khớp đoạn nào: bài không nói về xung đột giữa các phong cách âm nhạc."
+        },
+        mc20: {
+            loc: "Đoạn C, câu 5 và câu cuối",
+            quote: "From the mid-1980s onwards, the vinyl disc gradually gave way to the new technology of the CD, but <b>just a decade later, the digital MP3 file was already displacing the CD</b>... Yet now, <b>people have more music stored on their phones or computers</b> ... than would have been contained on all the metres of library shelves of a proud 'record collector'...",
+            vi: "Hai phát biểu đúng là <b>C</b> và <b>E</b>. C: \"Electronic storage\" = điện thoại, máy tính; \"a vast amount of music\" ứng với lượng nhạc nhiều hơn cả kho đĩa của một nhà sưu tập. E: CD xuất hiện từ giữa thập niên 1980 và \"chỉ một thập kỷ sau\" đã bị MP3 thay thế, tức là CD chỉ thịnh hành trong thời gian ngắn.",
+            opts: {
+                A: "Bài chỉ nói đĩa than nhường chỗ cho CD, không nói đĩa than dễ hỏng.",
+                B: "Bài nhắc tới ống sáp và máy hát nhưng không so sánh chất lượng âm thanh của chúng.",
+                C: "Nhạc lưu trên điện thoại và máy tính nhiều hơn cả kho đĩa của một nhà sưu tập thế kỷ 20. Đúng.",
+                D: "Ngược lại: máy hát ra đời năm 1877 nhưng mãi tới thập niên 1920 bản ghi thương mại mới đến được với số đông.",
+                E: "\"just a decade later, the digital MP3 file was already displacing the CD\": CD chỉ phổ biến khoảng 10 năm. Đúng."
+            },
+            tip: "Phương án D là bẫy \"ngược thông tin\": có nhắc Edison và máy hát, nhưng bài nói việc bán bản ghi đến <b>rất muộn</b>, không phải \"immediately\"."
+        },
+        mc22: {
+            loc: "Đoạn F, câu 2, câu 4 và câu cuối",
+            quote: "...at its heart is the idea of a music that <b>has remained viable over the years because it was written down</b> in some form. ... singers ... had to learn by heart a huge repertory of chants. <b>The first attempts to notate music were intended to help them remember these.</b>",
+            vi: "Hai phát biểu đúng là <b>B</b> và <b>D</b>. B: \"originally designed as a memory aid\" (ban đầu được tạo ra để hỗ trợ trí nhớ) = \"The first attempts ... were intended to help them remember\". D: nhạc cổ điển tồn tại được là nhờ được viết ra (\"because it was written down\"), và cả truyền thống nhạc cổ điển \"grew out of\" ký âm. Như vậy thiếu ký âm thì nhạc cổ điển không thể tồn tại.",
+            opts: {
+                A: "Bài nói ký âm ngày càng phức tạp (thêm nhịp điệu, cao độ), nhưng không nói về cách <b>diễn giải</b> (interpret) nó thay đổi.",
+                B: "\"The first attempts to notate music were intended to help them remember these.\" Đúng.",
+                C: "Bài không nói nhạc công cổ điển ngày nay bỏ qua ký âm. Thứ dễ bị bỏ qua là <b>vai trò</b> của ký âm trong mắt người nghe (\"very easy to overlook\"), không phải việc nhạc công dùng nó.",
+                D: "Nhạc cổ điển \"remained viable ... because it was written down\". Đúng.",
+                E: "Câu đầu đoạn F chỉ nói sự phổ biến của nhạc ghi âm khiến người ta dễ <b>quên</b> tầm quan trọng của ký âm, không nói tầm quan trọng ấy thực sự giảm đi."
+            },
+            tip: "C và E đều là bẫy dựa trên câu \"it's very easy to overlook...\". \"Overlook\" là người khác không để ý, không có nghĩa là nó bị bỏ đi hay mất giá trị."
+        },
+        24: {
+            kw: "nor is it associated with a group of musicians or a <b>specific</b> ______",
+            loc: "Đoạn E, câu 3",
+            quote: "It is <b>no longer restricted to a particular audience or group of musicians</b>.",
+            vi: "\"no longer tied to / associated with\" = \"no longer restricted to\". \"specific\" = \"particular\". Hai thứ được nêu là khán giả và nhóm nhạc công; nhóm nhạc công đã có sẵn trong câu, nên đáp án là <b>audience</b> (khán giả).",
+            tip: "Bài viết \"a particular audience or group of musicians\", còn tóm tắt đảo thứ tự thành \"a group of musicians or a specific ___\". Dạng tóm tắt hay đảo thứ tự như vậy."
+        },
+        25: {
+            kw: "venues such as <b>opera houses</b> or ______ where concerts are performed",
+            loc: "Đoạn E, câu 6",
+            quote: "One of its distinctive aspects—a performance defined by <b>concert halls and opera houses</b>—is dissolved by digital recording formats.",
+            vi: "\"opera houses or ___ where concerts are performed\" ứng với \"concert halls and opera houses\". Đề chỉ cho ONE WORD, và \"concerts\" đã xuất hiện ở vế sau, nên điền <b>halls</b>.",
+            tip: "Không điền \"concert halls\" vì quá giới hạn một từ. Phần \"where concerts are performed\" chính là cách diễn đạt lại chữ \"concert\"."
+        },
+        26: {
+            kw: "treat music as a ______ to their <b>daily activities</b>",
+            loc: "Đoạn E, câu cuối",
+            quote: "As a consequence all music, classical music included, can become any person's <b>soundtrack</b> for activities such as commuting, exercising or shopping.",
+            vi: "\"daily activities\" ứng với \"commuting, exercising or shopping\" (đi làm, tập thể dục, mua sắm). Âm nhạc trở thành <b>soundtrack</b> (nhạc nền) cho những hoạt động này.",
+            tip: "Trước chỗ trống có mạo từ \"a\", nên cần một danh từ số ít: \"soundtrack\"."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => ({ q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", mc20: [], mc22: [], q24:"",q25:"",q26:"" });
+    let user = emptyUser();
+    let submitted = false;
+    let selectedCode = null;
+    let dragData = null;
+
+    const kindOf = n => n <= 19 ? 'hd' : (n <= 23 ? 'mc' : 'gap');
+    const groupOf = n => n <= 21 ? 'mc20' : 'mc22';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!?'"’]/g, '');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const mcScore = g => user[g].filter(l => CORRECT[g].includes(l)).length;
+    function isCorrect(n) {
+        const k = kindOf(n);
+        if (k === 'hd') return user[`q${n}`] === CORRECT[`q${n}`];
+        if (k === 'gap') return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+        const g = groupOf(n);
+        return n === mcGroups[g].first ? mcScore(g) >= 1 : mcScore(g) >= 2;
+    }
+    function isAnswered(n) {
+        if (kindOf(n) === 'mc') { const g = groupOf(n); return n === mcGroups[g].first ? user[g].length >= 1 : user[g].length >= 2; }
+        return !!norm(user[`q${n}`]);
+    }
+
+    function ansLabel(n, v) {
+        if (!v) return "(bỏ trống)";
+        if (kindOf(n) === 'hd') return `${v}. ${headingText(v)}`;
+        return esc(v);
+    }
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const key = CORRECT['q' + n];
+        const ans = Array.isArray(key) ? key[0] : key;
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${ansLabel(n, user['q' + n])}</u> | Đáp án: <u>${ansLabel(n, ans)}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function mcExpHtml(g) {
+        const e = explanations[g], first = mcGroups[g].first, s = mcScore(g);
+        const yours = user[g].length ? [...user[g]].sort().join(', ') : '(bỏ trống)';
+        return `
+            <div class="verdict">Câu ${first}–${first + 1}: đúng ${s}/2 | Bạn chọn: <u>${yours}</u> | Đáp án: <u>${CORRECT[g].join(', ')}</u></div>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            <p><b>Phân tích từng phương án:</b></p>
+            <ul class="opt-list">
+                ${Object.entries(e.opts).map(([L, why]) => `<li>${CORRECT[g].includes(L) ? '✅' : '❌'} <b>${L}</b>: ${why}</li>`).join('')}
+            </ul>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- KÉO THẢ MATCHING HEADINGS ----------
+    function renderZones() {
+        const used = [];
+        for (let n = 14; n <= 19; n++) {
+            const z = document.getElementById(`q-${n}`);
+            const code = user[`q${n}`];
+            z.className = 'drop-zone';
+            if (code) {
+                used.push(code);
+                z.classList.add('filled');
+                z.innerHTML = `<span class="dz-text" draggable="${!submitted}">${headingText(code)}</span>`;
+            } else {
+                z.innerHTML = `<span class="dz-num">${n}</span>`;
+            }
+            if (submitted) z.classList.add('locked', isCorrect(n) ? 'correct' : 'wrong');
+            else if (selectedCode) z.classList.add('awaiting');
+        }
+        document.querySelectorAll('.hd-chip').forEach(c => {
+            c.classList.toggle('used', used.includes(c.dataset.code));
+            c.classList.toggle('selected', c.dataset.code === selectedCode);
+        });
+    }
+
+    function placeHeading(code, n, from) {
+        if (submitted || !code || from === n) return;
+        const prev = user[`q${n}`];
+        for (let m = 14; m <= 19; m++) if (user[`q${m}`] === code) user[`q${m}`] = "";
+        user[`q${n}`] = code;
+        if (from) user[`q${from}`] = prev || "";   // kéo từ ô này sang ô kia thì đổi chỗ
+        selectedCode = null;
+        renderZones(); updateNav();
+    }
+    function removeHeading(n) {
+        if (submitted) return;
+        user[`q${n}`] = "";
+        renderZones(); updateNav();
+    }
+
+    function bindZones() {
+        document.querySelectorAll('.drop-zone').forEach(z => {
+            const n = +z.dataset.q;
+            z.addEventListener('dragstart', e => {
+                if (submitted || !user[`q${n}`]) { e.preventDefault(); return; }
+                dragData = { code: user[`q${n}`], from: n };
+                e.dataTransfer.setData('text/plain', dragData.code);
+                e.dataTransfer.effectAllowed = 'move';
+            });
+            z.addEventListener('dragend', () => { dragData = null; });
+            z.addEventListener('dragover', e => {
+                if (submitted || !dragData) return;
+                e.preventDefault(); z.classList.add('drag-over');
+            });
+            z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+            z.addEventListener('drop', e => {
+                e.preventDefault(); z.classList.remove('drag-over');
+                if (dragData) placeHeading(dragData.code, n, dragData.from);
+                dragData = null;
+            });
+            z.addEventListener('click', () => {
+                if (submitted) return;
+                if (selectedCode) placeHeading(selectedCode, n, null);
+                else if (user[`q${n}`]) removeHeading(n);
+            });
+        });
+    }
+
+    function bindChips() {
+        document.querySelectorAll('.hd-chip').forEach(c => {
+            c.addEventListener('dragstart', e => {
+                if (submitted) { e.preventDefault(); return; }
+                dragData = { code: c.dataset.code, from: null };
+                e.dataTransfer.setData('text/plain', dragData.code);
+                e.dataTransfer.effectAllowed = 'move';
+            });
+            c.addEventListener('dragend', () => { dragData = null; });
+            c.addEventListener('click', () => {
+                if (submitted) return;
+                selectedCode = selectedCode === c.dataset.code ? null : c.dataset.code;
+                renderZones();
+            });
+        });
+        // Kéo đáp án từ ô trống trở lại danh sách để bỏ chọn
+        const list = document.getElementById('hdList');
+        list.addEventListener('dragover', e => { if (dragData && dragData.from) { e.preventDefault(); list.classList.add('drag-over'); } });
+        list.addEventListener('dragleave', () => list.classList.remove('drag-over'));
+        list.addEventListener('drop', e => {
+            e.preventDefault(); list.classList.remove('drag-over');
+            if (dragData && dragData.from) removeHeading(dragData.from);
+            dragData = null;
+        });
+    }
+
+    const gapInput = n => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-hd">
+            <h2>Questions 14–19</h2>
+            <div class="q-instr">
+                <p>Reading Passage has six paragraphs, <b>A–F</b>.</p>
+                <p>Choose the correct heading for each paragraph from the list of headings below.</p>
+                <p>Write the correct number, <b>i–vii</b>, in boxes 14–19 on your answer sheet.</p>
+            </div>
+            <div class="hd-box">
+                <h3>List of Headings</h3>
+                <div class="hd-list" id="hdList">
+                    ${headings.map(h => `<div class="hd-chip" draggable="${!submitted}" data-code="${h.code}">${h.text}</div>`).join('')}
+                </div>
+            </div>
+            <div class="exp-title" id="hdExpTitle">Giải thích chi tiết câu 14–19</div>
+            ${[14, 15, 16, 17, 18, 19].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+
+        for (const g of ['mc20', 'mc22']) {
+            const G = mcGroups[g], f = G.first;
+            html += `
+        <div class="q-block" id="q-${f}">
+            <h2 id="q-${f + 1}">Questions ${f} and ${f + 1}</h2>
+            <div class="q-instr">
+                <p>Choose <b>TWO</b> letters, <b>A–E</b>.</p>
+                <p>Write the correct letters in boxes ${f} and ${f + 1} on your answer sheet.</p>
+            </div>
+            <div class="mc-question">${G.question}</div>
+            <div class="mc-options" id="opts-${g}">
+                ${Object.entries(G.options).map(([L, t]) => `
+                <label data-val="${L}"><input type="checkbox" value="${L}" ${user[g].includes(L) ? 'checked' : ''} ${dis}><b>${L}</b><span>${t}</span></label>`).join('')}
+            </div>
+            <div class="exp" id="exp-${g}"></div>
+        </div>`;
+        }
+
+        html += `
+        <div class="q-block" id="block-gap">
+            <h2>Questions 24–26</h2>
+            <div class="q-instr">
+                <p>Complete the summary below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 24–26 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>The impact of today’s technology on music</h3>
+                <p>These days, the world’s music is instantly and constantly available to almost everyone. Thus, music is no longer tied to a particular location or occasion, nor is it associated with a group of musicians or a specific ${gapInput(24)}. It can become, uniquely in its history, completely personal to each and every individual. Thanks to digital recording, the need for venues such as opera houses or ${gapInput(25)} where concerts are performed has vanished. Digitisation has also made it possible for people to treat music as a ${gapInput(26)} to their daily activities.</p>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 24–26</div>
+            ${[24, 25, 26].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        bindChips();
+        for (const g of ['mc20', 'mc22']) {
+            document.querySelectorAll(`#opts-${g} input`).forEach(cb => cb.addEventListener('change', e => {
+                const v = e.target.value;
+                if (e.target.checked) {
+                    if (user[g].length >= 2) { e.target.checked = false; toast('Chỉ được chọn TWO (2) phương án.'); return; }
+                    user[g].push(v);
+                } else user[g] = user[g].filter(x => x !== v);
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        renderZones();
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 2</span>`;
+        for (let n = 14; n <= 26; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const k = kindOf(n);
+            const target = document.getElementById(`q-${k === 'mc' ? mcGroups[groupOf(n)].first : n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: k === 'mc' ? 'start' : 'center' });
+            if (k === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 14; n <= 26; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 14; n <= 26; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        selectedCode = null;
+        let score = 0;
+        for (const n of [14, 15, 16, 17, 18, 19, 24, 25, 26]) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'gap') document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+        }
+        for (const g of ['mc20', 'mc22']) {
+            const s = mcScore(g);
+            score += s;
+            const box = document.getElementById(`exp-${g}`);
+            box.innerHTML = mcExpHtml(g);
+            box.className = `exp show ${s === 2 ? 'ok' : 'bad'}`;
+            document.querySelectorAll(`#opts-${g} label`).forEach(l => {
+                if (CORRECT[g].includes(l.dataset.val)) l.classList.add('is-correct');
+                else if (user[g].includes(l.dataset.val)) l.classList.add('is-wrong');
+            });
+        }
+        ['hdExpTitle', 'gapExpTitle'].forEach(id => document.getElementById(id).classList.add('show'));
+        document.querySelectorAll('.hd-chip').forEach(c => c.setAttribute('draggable', 'false'));
+        renderZones();
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        selectedCode = null;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    bindZones();
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar, .drop-zone, .hd-chip')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style, .drop-zone, .hd-chip'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "exception", lvl: "b2", en: "a person or thing that is excluded", vn: "ngoại lệ", syn: "anomaly, deviation, oddity", ipa: "/ɪkˈsepʃən/", context: "classical music is no exception" },
+        { w: "occur", lvl: "b2", en: "happen; take place", vn: "xảy ra", syn: "happen, transpire, arise", ipa: "/əˈkɜːr/", context: "does not usually occur" },
+        { w: "dominate", lvl: "b2", en: "have power over", vn: "thống trị", syn: "control, command, prevail", ipa: "/ˈdɒmɪneɪt/", context: "dominated by basic demands" },
+        { w: "material demands", lvl: "b1", en: "needs for physical goods", vn: "nhu cầu vật chất", syn: "physical necessities, basic needs", ipa: "/məˈtɪəriəl dɪˈmɑːndz/", context: "basic material demands" },
+        { w: "shelter", lvl: "b1", en: "place of safety", vn: "nơi trú ẩn", syn: "refuge, housing, protection", ipa: "/ˈʃeltər/", context: "food and shelter" },
+        { w: "flourished", lvl: "b2", en: "grew or developed strongly", vn: "phát triển mạnh mẽ", syn: "thrived, prospered, bloomed", ipa: "/ˈflʌrɪʃt/", context: "art and music have flourished" },
+        { w: "material wealth", lvl: "b1", en: "abundance of possessions", vn: "của cải vật chất", syn: "riches, affluence, fortune", ipa: "/məˈtɪəriəl welθ/", context: "luxury of material wealth" },
+        { w: "precedence", lvl: "c1", en: "priority given to something", vn: "sự ưu tiên", syn: "priority, preference, supremacy", ipa: "/ˈpresɪdəns/", context: "take precedence over" },
+        { w: "material matters", lvl: "b1", en: "physical concerns", vn: "vấn đề vật chất", syn: "physical issues, tangible affairs", ipa: "/məˈtɪəriəl ˈmætəz/", context: "more material matters" },
+        { w: "medieval", lvl: "b2", en: "relating to Middle Ages", vn: "thuộc thời trung cổ", syn: "mediaeval, ancient, gothic", ipa: "/ˌmediˈiːvəl/", context: "medieval European world" },
+        { w: "monastery", lvl: "b2", en: "religious community building", vn: "tu viện", syn: "abbey, cloister, friary", ipa: "/ˈmɒnəstri/", context: "church and monastery" },
+        { w: "royal courts", lvl: "b2", en: "king's household", vn: "triều đình", syn: "courts, palaces, monarch's entourage", ipa: "/ˈrɔɪəl kɔːts/", context: "royal courts" },
+        { w: "extent", lvl: "b2", en: "degree or scope", vn: "mức độ", syn: "degree, magnitude, scale", ipa: "/ɪkˈstent/", context: "to any great extent" },
+        { w: "worth", lvl: "b1", en: "value; important to remember", vn: "đáng giá", syn: "value, merit, significance", ipa: "/wɜːθ/", context: "it is worth remembering" },
+        { w: "concert halls", lvl: "b1", en: "large venues for music", vn: "phòng hòa nhạc", syn: "auditoriums, music halls", ipa: "/ˈkɒnsət hɔːlz/", context: "performing in concert halls" },
+        { w: "inherently", lvl: "c1", en: "in a permanent, essential way", vn: "vốn có", syn: "intrinsically, naturally, essentially", ipa: "/ɪnˈherəntli/", context: "inherently pleasurable" },
+        { w: "pleasurable", lvl: "b2", en: "enjoyable", vn: "thú vị", syn: "enjoyable, delightful, gratifying", ipa: "/ˈpleʒərəbl/", context: "inherently pleasurable" },
+        { w: "established", lvl: "b2", en: "set up, accepted", vn: "được thiết lập", syn: "founded, instituted, settled", ipa: "/ɪˈstæblɪʃt/", context: "not widely established" },
+        { w: "venue", lvl: "b2", en: "place where event happens", vn: "địa điểm", syn: "location, site, place", ipa: "/ˈvenjuː/", context: "concert venue" },
+        { w: "Masterpiece", lvl: "b2", en: "great work of art", vn: "kiệt tác", syn: "magnum opus, classic, tour de force", ipa: "/ˈmɑːstəpiːs/", context: "masterpieces of classical music" },
+        { w: "blossoming", lvl: "b2", en: "developing beautifully", vn: "phát triển rực rỡ", syn: "blooming, flourishing, thriving", ipa: "/ˈblɒsəmɪŋ/", context: "arts were blossoming" },
+        { w: "original", lvl: "b2", en: "first, earliest", vn: "ban đầu", syn: "initial, earliest, first", ipa: "/əˈrɪdʒənəl/", context: "originally written" },
+        { w: "context", lvl: "b2", en: "surrounding circumstances", vn: "bối cảnh", syn: "background, setting, framework", ipa: "/ˈkɒntekst/", context: "out of its original context" },
+        { w: "advert", lvl: "b2", en: "advertisement", vn: "quảng cáo", syn: "ad, commercial, promotion", ipa: "/ˈædvɜːt/", context: "in an advert or film" },
+        { w: "Conversely", lvl: "c1", en: "in contrast", vn: "ngược lại", syn: "on the other hand, inversely", ipa: "/ˈkɒnvɜːsli/", context: "Conversely, music written for films" },
+        { w: "dissemination", lvl: "c1", en: "spreading widely", vn: "sự phổ biến", syn: "distribution, diffusion, circulation", ipa: "/dɪˌsemɪˈneɪʃən/", context: "dissemination of recording technologies" },
+        { w: "wax cylinders", lvl: "b2", en: "early audio storage medium", vn: "ống sáp ghi âm", syn: "phonograph cylinders, recording cylinders", ipa: "/wæks ˈsɪlɪndəz/", context: "wax cylinders were used in 1880s" },
+        { w: "commercial recordings", lvl: "b2", en: "recordings sold to public", vn: "bản ghi thương mại", syn: "retail recordings, sold recordings", ipa: "/kəˈmɜːʃəl rɪˈkɔːdɪŋz/", context: "commercial recordings not available until 1920s" },
+        { w: "stored", lvl: "b2", en: "kept for future use", vn: "được lưu trữ", syn: "saved, archived, kept", ipa: "/stɔːd/", context: "music stored on phones" },
+        { w: "call up", lvl: "b2", en: "retrieve or access", vn: "gọi ra, truy xuất", syn: "access, retrieve, summon", ipa: "/kɔːl ʌp/", context: "call up with a touch" },
+        { w: "rare", lvl: "b2", en: "not common", vn: "hiếm", syn: "uncommon, scarce, infrequent", ipa: "/reər/", context: "rare to hear music from distant place" },
+        { w: "distant", lvl: "b2", en: "far away", vn: "xa xôi", syn: "remote, far-off, faraway", ipa: "/ˈdɪstənt/", context: "distant place or culture" },
+        { w: "professionalized", lvl: "c1", en: "became a paid profession", vn: "được chuyên nghiệp hóa", syn: "commercialized, formalized", ipa: "/prəˈfeʃənəlaɪzd/", context: "when music became professionalized" },
+        { w: "constantly", lvl: "b2", en: "continuously", vn: "liên tục", syn: "continuously, always, perpetually", ipa: "/ˈkɒnstəntli/", context: "constantly available" },
+        { w: "gadgets", lvl: "b2", en: "small electronic devices", vn: "thiết bị nhỏ", syn: "devices, appliances, gizmos", ipa: "/ˈɡædʒɪts/", context: "simple and cheap gadgets" },
+        { w: "floats", lvl: "b2", en: "moves freely", vn: "trôi nổi", syn: "drifts, glides, hovers", ipa: "/fləʊts/", context: "music floats free" },
+        { w: "restricted", lvl: "b2", en: "limited", vn: "bị giới hạn", syn: "limited, confined, constrained", ipa: "/rɪˈstrɪktɪd/", context: "no longer restricted" },
+        { w: "affair", lvl: "b2", en: "matter or activity", vn: "việc, chuyện", syn: "matter, issue, event", ipa: "/əˈfeər/", context: "a personal affair" },
+        { w: "pin down", lvl: "b2", en: "define precisely", vn: "xác định rõ", syn: "define, specify, identify", ipa: "/pɪn daʊn/", context: "harder to pin down" },
+        { w: "distinctive", lvl: "b2", en: "characteristic", vn: "đặc biệt, riêng biệt", syn: "unique, characteristic, typical", ipa: "/dɪˈstɪŋktɪv/", context: "distinctive aspects" },
+        { w: "dissolved", lvl: "c1", en: "disappeared or broken down", vn: "tan biến", syn: "vanished, eliminated, eradicated", ipa: "/dɪˈzɒlvd/", context: "is dissolved by digital formats" },
+        { w: "soundtrack", lvl: "b2", en: "accompanying music", vn: "nhạc nền", syn: "score, music track, audio background", ipa: "/ˈsaʊndtræk/", context: "music as a soundtrack" },
+        { w: "commuting", lvl: "b2", en: "traveling to work", vn: "đi lại hàng ngày", syn: "traveling, journeying, shuttling", ipa: "/kəˈmjuːtɪŋ/", context: "activities such as commuting" },
+        { w: "gave way to", lvl: "b2", en: "was replaced by", vn: "nhường chỗ cho", syn: "succeeded by, replaced by", ipa: "/ɡeɪv weɪ tə/", context: "vinyl gave way to CD" },
+        { w: "displacing", lvl: "b2", en: "taking the place of", vn: "thay thế", syn: "replacing, supplanting, ousting", ipa: "/dɪsˈpleɪsɪŋ/", context: "displacing the CD" },
+        { w: "composition", lvl: "c1", en: "piece of music", vn: "sáng tác", syn: "work, piece, opus", ipa: "/ˌkɒmpəˈzɪʃən/", context: "composition by recent musicians" },
+        { w: "locality", lvl: "b2", en: "specific area", vn: "địa phương", syn: "area, district, neighborhood", ipa: "/ləʊˈkæləti/", context: "working in the locality" },
+        { w: "specific", lvl: "b2", en: "particular, exact", vn: "cụ thể", syn: "particular, definite, precise", ipa: "/spəˈsɪfɪk/", context: "specific venue" },
+        { w: "a one-off event", lvl: "c1", en: "something happening only once", vn: "sự kiện chỉ diễn ra một lần", syn: "unique occasion, single occurrence", ipa: "/ə wʌn ɒf ɪˈvent/", context: "a one-off event" },
+        { w: "instantly", lvl: "b2", en: "immediately", vn: "ngay lập tức", syn: "immediately, directly, at once", ipa: "/ˈɪnstəntli/", context: "instantly available" },
+        { w: "ubiquity", lvl: "c1", en: "being everywhere", vn: "sự phổ biến khắp nơi", syn: "omnipresence, pervasiveness", ipa: "/juːˈbɪkwəti/", context: "ubiquity of music" },
+        { w: "overlook", lvl: "b2", en: "fail to notice", vn: "bỏ qua", syn: "miss, neglect, disregard", ipa: "/ˌəʊvəˈlʊk/", context: "easy to overlook" },
+        { w: "definitive aspect", lvl: "c1", en: "most decisive feature", vn: "khía cạnh xác định", syn: "defining characteristic, essential feature", ipa: "/dɪˈfɪnətɪv ˈæspekt/", context: "most definitive aspect" },
+        { w: "notated music", lvl: "c1", en: "music written with symbols", vn: "nhạc được ký âm", syn: "written music, scored music", ipa: "/nəʊˈteɪtɪd ˈmjuːzɪk/", context: "written or notated music" },
+        { w: "lack", lvl: "b2", en: "be without", vn: "thiếu", syn: "absence, shortage, deficiency", ipa: "/læk/", context: "may lack a precise definition" },
+        { w: "precise", lvl: "b2", en: "exact, accurate", vn: "chính xác", syn: "exact, accurate, specific", ipa: "/prɪˈsaɪs/", context: "precise definition" },
+        { w: "definition", lvl: "b2", en: "statement of meaning", vn: "định nghĩa", syn: "meaning, explanation, description", ipa: "/ˌdefɪˈnɪʃən/", context: "precise definition" },
+        { w: "viable", lvl: "c1", en: "workable, sustainable", vn: "khả thi, bền vững", syn: "feasible, practicable, workable", ipa: "/ˈvaɪəbl/", context: "remained viable over the years" },
+        { w: "origin", lvl: "b2", en: "starting point", vn: "nguồn gốc", syn: "source, root, beginning", ipa: "/ˈɒrɪdʒɪn/", context: "origin of classical music" },
+        { w: "musical notation", lvl: "b2", en: "system of writing music", vn: "ký âm nhạc", syn: "music script, score symbols", ipa: "/ˈmjuːzɪkəl nəʊˈteɪʃən/", context: "system of musical notation" },
+        { w: "cathedrals", lvl: "b2", en: "large Christian churches", vn: "nhà thờ lớn", syn: "churches, basilicas", ipa: "/kəˈθiːdrəlz/", context: "singers in cathedrals" },
+        { w: "by heart", lvl: "b2", en: "from memory", vn: "thuộc lòng", syn: "memorized, off by heart", ipa: "/baɪ hɑːt/", context: "learn by heart" },
+        { w: "chants", lvl: "b2", en: "religious songs", vn: "thánh ca", syn: "hymns, plainsongs, incantations", ipa: "/tʃɑːnts/", context: "repertory of chants" },
+        { w: "attempts", lvl: "b2", en: "efforts", vn: "nỗ lực", syn: "efforts, tries, endeavors", ipa: "/əˈtempts/", context: "first attempts to notate music" },
+        { w: "intended", lvl: "b2", en: "planned, meant", vn: "có chủ đích", syn: "meant, designed, aimed", ipa: "/ɪnˈtendɪd/", context: "intended to help" },
+        { w: "notation", lvl: "b2", en: "written musical symbols", vn: "ký âm", syn: "score, transcription, symbols", ipa: "/nəʊˈteɪʃən/", context: "notation became more complex" },
+        { w: "incorporating", lvl: "c1", en: "including as part", vn: "bao gồm", syn: "including, integrating, comprising", ipa: "/ɪnˈkɔːpəreɪtɪŋ/", context: "incorporating rhythm and pitch" },
+        { w: "rhythm", lvl: "b2", en: "pattern of beats", vn: "nhịp điệu", syn: "beat, tempo, pulse", ipa: "/ˈrɪðəm/", context: "aspects such as rhythm" },
+        { w: "pitch", lvl: "b2", en: "highness/lowness of sound", vn: "cao độ", syn: "tone, frequency, note", ipa: "/pɪtʃ/", context: "rhythm and pitch" },
+        { w: "composers", lvl: "b2", en: "people who write music", vn: "nhà soạn nhạc", syn: "songwriters, musicians, authors", ipa: "/kəmˈpəʊzəz/", context: "allowing composers to refine" },
+        { w: "refine", lvl: "c1", en: "improve by making small changes", vn: "trau chuốt", syn: "perfect, polish, enhance", ipa: "/rɪˈfaɪn/", context: "refine their musical ideas" },
+        { w: "out of", lvl: "b2", en: "from within", vn: "từ", syn: "from, derived from", ipa: "/aʊt əv/", context: "grew out of the possibilities" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
